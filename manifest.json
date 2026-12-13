@@ -1,0 +1,103 @@
+{
+  "generated": "2026-12-13",
+  "algorithm": "sha256",
+  "primary_digest": "37051a986527cc79df7f360dc413df79e06c070c49be368efa43e4e95d54e4ec",
+  "primary_digest_of": "SHA256SUMS",
+  "files": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "sha256": "e24667ddad2c8e153574e28e9dc892a1cbe6b182508ed2c30dd4c03ea2a39b32",
+      "bytes": 3515
+    },
+    {
+      "path": "README.md",
+      "sha256": "5e4ada266190fe74d5f9dc93112bcf6346bad8b93371ed455cf2474134932533",
+      "bytes": 6659
+    },
+    {
+      "path": "claim-evidence-index.md",
+      "sha256": "c5a615cdc9abac0223c55f18618a10406b7f82bd56c18e110038ba9361bf808a",
+      "bytes": 2942
+    },
+    {
+      "path": "docs/findings-remediation.md",
+      "sha256": "7d5bf44f2a0f439a78ceea8a123bbddc74b04c8073113eda253a5f15e1fa2b48",
+      "bytes": 3169
+    },
+    {
+      "path": "docs/hybrid-design-runbook.md",
+      "sha256": "cac846de3eabae122aea44882e2010ab12e32c484843152b5ce469b7dd2e58b9",
+      "bytes": 5188
+    },
+    {
+      "path": "docs/source-inventory.md",
+      "sha256": "7b689c3451375623826adc17acf44ccccd0a13ce935af1e169d2a6fb6d66f4bb",
+      "bytes": 3906
+    },
+    {
+      "path": "fresh-clone-repro.md",
+      "sha256": "57c5992d6fbdee5b529e81a5bc2d4c9774e055b3e3ca2c50ffef1cdd7e22c4af",
+      "bytes": 1549
+    },
+    {
+      "path": "outputs/benchmark-run2.log",
+      "sha256": "ab53623ac14d7eb9ae51624a1dc94fe7bc56c0d87630918f0e55bd53c9ebc4c1",
+      "bytes": 9032
+    },
+    {
+      "path": "outputs/benchmark.log",
+      "sha256": "20e3205a8a2c3138dfaffe5870d9764a381a39e6b3adba3ad185fe620a1dd895",
+      "bytes": 9032
+    },
+    {
+      "path": "outputs/drill.log",
+      "sha256": "21c61f42e32be42b8879815e35b6445ede0a0c171947f3bfd2077ab0e856faa1",
+      "bytes": 4935
+    },
+    {
+      "path": "outputs/inventory.log",
+      "sha256": "d4bd49bf74eae71f72f29bf238d6a230696c03e868c3dbad0d57b3aac31cb6f1",
+      "bytes": 2017
+    },
+    {
+      "path": "scripts/bench_common.h",
+      "sha256": "17fe345c18db7040f33e1b539940f0b828ef4311d1ba9d1cf56b391b1a2fa1f4",
+      "bytes": 1389
+    },
+    {
+      "path": "scripts/bench_release_sig.c",
+      "sha256": "acc0d1200a99b90fe0be9b5e821966a0a87c199377071bd60c04413750d829c4",
+      "bytes": 4561
+    },
+    {
+      "path": "scripts/drill.py",
+      "sha256": "f32367b9d7de0e01087b0542271415b5b1a63007a6837437d59d61f595a4520c",
+      "bytes": 6920
+    },
+    {
+      "path": "scripts/inventory.py",
+      "sha256": "92b1f91c459e9d4fe8b8049f869e5ab53e470b96ef4313b3483cdca19906a742",
+      "bytes": 4039
+    },
+    {
+      "path": "scripts/release_sign.c",
+      "sha256": "63ce10e9848fdfcea51d63fad42139cf275424c70a5d161cf8eeea4f921326ef",
+      "bytes": 2845
+    },
+    {
+      "path": "scripts/run_benchmarks.py",
+      "sha256": "4d51ab8cbf3052d090de5204be0fbdaefb804696d5b1f8bffb9fa7483a210dc5",
+      "bytes": 3222
+    },
+    {
+      "path": "scripts/verify_digests.py",
+      "sha256": "9e6e44bff711008189fb1369a6e5f4f514b412043a0a534f47120d3c2eb01c45",
+      "bytes": 1165
+    },
+    {
+      "path": "SHA256SUMS",
+      "sha256": "37051a986527cc79df7f360dc413df79e06c070c49be368efa43e4e95d54e4ec",
+      "bytes": 1605
+    }
+  ]
+}
