@@ -1,0 +1,59 @@
+name: pq-release-signing-pack
+on: [push, pull_request]
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify full SHA-256 manifest (stdlib only)
+        run: python3 scripts/verify_digests.py
+      - name: Inventory pinned postfiatd (deterministic verdicts)
+        run: |
+          git init -q /tmp/postfiatd
+          git -C /tmp/postfiatd remote add origin https://github.com/postfiatorg/postfiatd.git
+          git -C /tmp/postfiatd fetch -q --depth 1 origin 0085a1ff885d6a446369cf73a4430f75af22be55
+          git -C /tmp/postfiatd checkout -q FETCH_HEAD
+          python3 scripts/inventory.py /tmp/postfiatd | tee /tmp/inventory-ci.log
+          grep -q "pq_release_signing_present: NO" /tmp/inventory-ci.log
+          grep -q "artifact_signing_present: NO" /tmp/inventory-ci.log
+          grep -q "checksum_manifest_present: NO" /tmp/inventory-ci.log
+          grep -q "auto_update_present: NO" /tmp/inventory-ci.log
+          grep -q "INVENTORY: OK" /tmp/inventory-ci.log
+          diff outputs/inventory.log /tmp/inventory-ci.log
+      - name: Build pinned liboqs 0.16.0 (minimal SIG build)
+        run: |
+          git clone -q --depth 1 --branch 0.16.0 \
+            https://github.com/open-quantum-safe/liboqs scripts/vendor/liboqs
+          test "$(git -C scripts/vendor/liboqs rev-parse HEAD)" = \
+            "5a1a854b0dc9f2141bdc771c555ee60c37950183"
+          cmake -S scripts/vendor/liboqs -B scripts/vendor/liboqs/build \
+            -DOQS_MINIMAL_BUILD="SIG_ml_dsa_44;SIG_ml_dsa_65;SIG_ml_dsa_87;SIG_slh_dsa_pure_sha2_128s;SIG_slh_dsa_pure_sha2_128f;SIG_slh_dsa_pure_sha2_192s;SIG_slh_dsa_pure_sha2_192f;SIG_slh_dsa_pure_sha2_256s;SIG_slh_dsa_pure_sha2_256f;SIG_slh_dsa_pure_shake_128s;SIG_slh_dsa_pure_shake_128f;SIG_slh_dsa_pure_shake_192s;SIG_slh_dsa_pure_shake_192f;SIG_slh_dsa_pure_shake_256s;SIG_slh_dsa_pure_shake_256f" \
+            -DCMAKE_BUILD_TYPE=Release
+          cmake --build scripts/vendor/liboqs/build -j4
+      - name: Benchmark smoke run (structure/verdicts, not exact timings)
+        run: |
+          python3 scripts/run_benchmarks.py 50 bench | tee /tmp/bench-ci.log
+          grep -q "ALL_CHECKS: OK" /tmp/bench-ci.log
+          test "$(grep -c 'round_trip: OK' /tmp/bench-ci.log)" = "15"
+          test "$(grep -c 'tamper_signature_rejected: OK' /tmp/bench-ci.log)" = "15"
+          test "$(grep -c 'tamper_message_rejected: OK' /tmp/bench-ci.log)" = "15"
+          grep -q "sizes_bytes: public_key=1952 secret_key=4032 signature=3309" /tmp/bench-ci.log
+          grep -q "sizes_bytes: public_key=32 secret_key=64 signature=7856" /tmp/bench-ci.log
+          grep -q "sizes_bytes: public_key=64 secret_key=128 signature=49856" /tmp/bench-ci.log
+      - name: Hybrid drill (real signatures)
+        run: |
+          python3 scripts/run_benchmarks.py 1 drill | tee /tmp/drill-ci.log
+          grep -q "DRILL: OK" /tmp/drill-ci.log
+          grep -q "tamper_rejected: OK" /tmp/drill-ci.log
+          grep -q "rollback_rejected: OK" /tmp/drill-ci.log
+          grep -q "revoked_key_rejected: OK" /tmp/drill-ci.log
+          grep -q "rotation_accepted: OK" /tmp/drill-ci.log
+      - name: UNMEASURED path stays honest without liboqs
+        run: |
+          mv scripts/vendor/liboqs/build /tmp/liboqs-build-bak
+          set +e
+          python3 scripts/run_benchmarks.py 50 bench > /tmp/unmeasured.log 2>&1
+          code=$?
+          set -e
+          test "$code" = "2"
+          grep -q "UNMEASURED" /tmp/unmeasured.log
