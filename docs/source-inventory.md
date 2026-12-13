@@ -1,8 +1,10 @@
 # Source inventory — release, signing, update, rollback, keys
 
 Pinned tree: postfiatd `0085a1ff885d6a446369cf73a4430f75af22be55`.
-Method: `scripts/inventory.py` (read-only text scan, 1,779 files,
-excluding `.git/` and `build/`); unedited output in
+Method: `scripts/inventory.py` (read-only text scan, 1,779 files
+in the local checkout — including 2 untracked files; a clean
+checkout of the same pinned commit scans 1,777 — excluding
+`.git/` and `build/`); unedited output in
 `outputs/inventory.log`. Every line number below is taken from that
 log's anchors or verified against the pinned checkout. Absences are
 labelled ABSENT with the measured hit count that establishes them.
