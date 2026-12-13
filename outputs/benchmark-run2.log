@@ -1,0 +1,147 @@
+date_utc: 2026-12-13T16:05:18Z
+platform: Linux-7.0.0-56-generic-x86_64-with-glibc2.39
+machine: x86_64
+python: 3.12.3
+cc: cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+liboqs_build: present
+compile_cmd: cc -O3 -Wall -Wextra -I<liboqs>/include bench_release_sig.c <liboqs>/lib/liboqs.a -lcrypto -o bench_release_sig
+harness: bench_release_sig scale=1 message_bytes=256
+parameter_sets: 15 (ML-DSA 3 + SLH-DSA pure 12)
+parameter_set: ML-DSA-44
+sizes_bytes: public_key=1312 secret_key=2560 signature=2420
+round_trip: OK
+tamper_signature_rejected: OK
+tamper_message_rejected: OK
+operation                         n       min_us      mean_us    median_us       p95_us       max_us
+keypair                         200       32.769       35.024       33.811       44.236       97.436
+sign                            500       48.963      113.755       91.262      263.454      502.233
+verify                         1000       36.215       39.292       36.444       47.201      652.007
+parameter_set: ML-DSA-65
+sizes_bytes: public_key=1952 secret_key=4032 signature=3309
+round_trip: OK
+tamper_signature_rejected: OK
+tamper_message_rejected: OK
+operation                         n       min_us      mean_us    median_us       p95_us       max_us
+keypair                         200       57.456       59.556       58.007       67.761      114.041
+sign                            500       73.901      184.328      143.105      419.188     1009.643
+verify                         1000       59.329       61.985       59.680       70.746      222.493
+parameter_set: ML-DSA-87
+sizes_bytes: public_key=2592 secret_key=4896 signature=4627
+round_trip: OK
+tamper_signature_rejected: OK
+tamper_message_rejected: OK
+operation                         n       min_us      mean_us    median_us       p95_us       max_us
+keypair                         200       80.591       87.599       82.588       97.316      479.509
+sign                            500      101.933      191.804      165.022      368.362      955.803
+verify                         1000       82.914       88.779       83.925      106.029      353.499
+parameter_set: SLH_DSA_PURE_SHA2_128S
+sizes_bytes: public_key=32 secret_key=64 signature=7856
+round_trip: OK
+tamper_signature_rejected: OK
+tamper_message_rejected: OK
+operation                         n       min_us      mean_us    median_us       p95_us       max_us
+keypair                          20    94030.299    98392.999    96323.035   112330.675   119415.713
+sign                             20   718223.470   745415.421   741653.718   771470.398   778069.468
+verify                           50      676.834      731.056      692.913     1022.903     1106.217
+parameter_set: SLH_DSA_PURE_SHA2_128F
+sizes_bytes: public_key=32 secret_key=64 signature=17088
+round_trip: OK
+tamper_signature_rejected: OK
+tamper_message_rejected: OK
+operation                         n       min_us      mean_us    median_us       p95_us       max_us
+keypair                          50     1459.007     1496.841     1479.141     1579.998     1800.258
+sign                             50    34346.434    35985.696    35121.986    38856.422    56202.468
+verify                          100     2071.775     2097.191     2084.178     2149.411     2333.818
+parameter_set: SLH_DSA_PURE_SHA2_192S
+sizes_bytes: public_key=48 secret_key=96 signature=16224
+round_trip: OK
+tamper_signature_rejected: OK
+tamper_message_rejected: OK
+operation                         n       min_us      mean_us    median_us       p95_us       max_us
+keypair                          20   137587.907   140660.644   139192.391   143152.827   158181.930
+sign                             20  1289429.821  1345098.014  1337908.564  1416955.688  1457158.538
+verify                           50     1053.218     1088.552     1075.066     1169.463     1302.922
+parameter_set: SLH_DSA_PURE_SHA2_192F
+sizes_bytes: public_key=48 secret_key=96 signature=35664
+round_trip: OK
+tamper_signature_rejected: OK
+tamper_message_rejected: OK
+operation                         n       min_us      mean_us    median_us       p95_us       max_us
+keypair                          50     2133.528     2207.346     2172.206     2449.681     2526.416
+sign                             50    56687.715    58308.866    57331.380    64860.964    70076.641
+verify                          100     3047.327     3112.609     3072.985     3333.325     3802.789
+parameter_set: SLH_DSA_PURE_SHA2_256S
+sizes_bytes: public_key=64 secret_key=128 signature=29792
+round_trip: OK
+tamper_signature_rejected: OK
+tamper_message_rejected: OK
+operation                         n       min_us      mean_us    median_us       p95_us       max_us
+keypair                          20    91228.520    94647.625    93012.293   104290.946   111411.457
+sign                             20  1144956.105  1187102.692  1186470.515  1218685.178  1221230.153
+verify                           50     1520.979     1567.151     1558.660     1632.947     1732.446
+parameter_set: SLH_DSA_PURE_SHA2_256F
+sizes_bytes: public_key=64 secret_key=128 signature=49856
+round_trip: OK
+tamper_signature_rejected: OK
+tamper_message_rejected: OK
+operation                         n       min_us      mean_us    median_us       p95_us       max_us
+keypair                          50     5621.454     5975.147     5858.600     6731.528     7863.014
+sign                             50   116721.044   123030.280   121047.439   137224.071   152791.471
+verify                          100     3205.094     3303.011     3259.615     3522.258     3792.153
+parameter_set: SLH_DSA_PURE_SHAKE_128S
+sizes_bytes: public_key=32 secret_key=64 signature=7856
+round_trip: OK
+tamper_signature_rejected: OK
+tamper_message_rejected: OK
+operation                         n       min_us      mean_us    median_us       p95_us       max_us
+keypair                          20   146021.726   150600.988   147995.394   158733.297   170217.287
+sign                             20  1121081.285  1154225.108  1150335.551  1209280.936  1217198.460
+verify                           50     1116.893     1136.543     1123.379     1173.168     1417.474
+parameter_set: SLH_DSA_PURE_SHAKE_128F
+sizes_bytes: public_key=32 secret_key=64 signature=17088
+round_trip: OK
+tamper_signature_rejected: OK
+tamper_message_rejected: OK
+operation                         n       min_us      mean_us    median_us       p95_us       max_us
+keypair                          50     2249.371     2287.645     2264.965     2424.945     2501.248
+sign                             50    53312.878    56225.803    53976.787    67839.778    81881.442
+verify                          100     3065.404     3154.057     3117.367     3281.198     4036.349
+parameter_set: SLH_DSA_PURE_SHAKE_192S
+sizes_bytes: public_key=48 secret_key=96 signature=16224
+round_trip: OK
+tamper_signature_rejected: OK
+tamper_message_rejected: OK
+operation                         n       min_us      mean_us    median_us       p95_us       max_us
+keypair                          20   212265.743   215934.904   215620.226   221995.044   225647.588
+sign                             20  1960720.544  2016691.190  2009027.755  2058628.274  2150201.630
+verify                           50     1574.340     1601.198     1588.095     1664.655     1739.867
+parameter_set: SLH_DSA_PURE_SHAKE_192F
+sizes_bytes: public_key=48 secret_key=96 signature=35664
+round_trip: OK
+tamper_signature_rejected: OK
+tamper_message_rejected: OK
+operation                         n       min_us      mean_us    median_us       p95_us       max_us
+keypair                          50     3325.935     3396.157     3357.532     3722.249     3920.926
+sign                             50    88128.564    89468.719    89229.094    91782.240    93661.046
+verify                          100     4629.708     4694.620     4671.556     4806.934     5136.708
+parameter_set: SLH_DSA_PURE_SHAKE_256S
+sizes_bytes: public_key=64 secret_key=128 signature=29792
+round_trip: OK
+tamper_signature_rejected: OK
+tamper_message_rejected: OK
+operation                         n       min_us      mean_us    median_us       p95_us       max_us
+keypair                          20   141322.203   142890.255   142506.619   145435.407   145626.614
+sign                             20  1770407.330  1815470.277  1803131.758  1858382.495  1966009.780
+verify                           50     2345.314     2446.833     2382.360     2809.240     3140.046
+parameter_set: SLH_DSA_PURE_SHAKE_256F
+sizes_bytes: public_key=64 secret_key=128 signature=49856
+round_trip: OK
+tamper_signature_rejected: OK
+tamper_message_rejected: OK
+operation                         n       min_us      mean_us    median_us       p95_us       max_us
+keypair                          50     8781.921     9138.177     9096.278    10020.467    10088.639
+sign                             50   181575.900   189166.289   185838.608   213968.925   225964.553
+verify                          100     4747.956     4998.128     4915.687     5633.823     6008.314
+ALL_CHECKS: OK
+peak_child_rss_kib: 77696
+harness_exit_code: 0

@@ -1,0 +1,80 @@
+date_utc: 2026-12-13T16:02:30Z
+platform: Linux-7.0.0-56-generic-x86_64-with-glibc2.39
+machine: x86_64
+python: 3.12.3
+cc: cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+liboqs_build: present
+compile_cmd: cc -O3 -Wall -Wextra -I<liboqs>/include release_sign.c <liboqs>/lib/liboqs.a -lcrypto -o release_sign
+$ openssl genpkey -algorithm ed25519 -out edA.sk -> exit 0
+$ openssl pkey -in edA.sk -pubout -out edA.pk -> exit 0
+$ release_sign keygen ML-DSA-65 mlA.pk mlA.sk -> exit 0
+keygen_ok alg=ML-DSA-65 public_key=1952 secret_key=4032
+$ release_sign keygen SLH_DSA_PURE_SHAKE_128S slhA.pk slhA.sk -> exit 0
+keygen_ok alg=SLH_DSA_PURE_SHAKE_128S public_key=32 secret_key=64
+key_A_ed_pk_sha256: ff7107e5ca4d920dc531888878c2c145032c15bf0b50bb2f5659aa2180f87ef6
+key_A_ml_pk_sha256: 1c013e31ce03af190b407d7f691b75f46fb39af9b24de5e528f3af95fb123cce
+key_A_slh_pk_sha256: 604b058eed139e3a97d190c80483effa945d5844c552093b5cd0c97ac16c9839
+$ openssl genpkey -algorithm ed25519 -out edB.sk -> exit 0
+$ openssl pkey -in edB.sk -pubout -out edB.pk -> exit 0
+$ release_sign keygen ML-DSA-65 mlB.pk mlB.sk -> exit 0
+keygen_ok alg=ML-DSA-65 public_key=1952 secret_key=4032
+$ release_sign keygen SLH_DSA_PURE_SHAKE_128S slhB.pk slhB.sk -> exit 0
+keygen_ok alg=SLH_DSA_PURE_SHAKE_128S public_key=32 secret_key=64
+key_B_ed_pk_sha256: c0a718af330eb2efb234b5c2e57ad34482abec997f4b44703ebdd77d1c121cb6
+key_B_ml_pk_sha256: 789e8d14f4a7c29b8fda00c71ee9a32554b2dfd86caec3d5130c5bc9b323a68c
+key_B_slh_pk_sha256: 1079b4a3a2a64af9203de0300c797c4f8fd29536ffc6f2225446a3aa40d4fc14
+artifact_sha256: cfebddbd4d1455cc6186e8319597b37f0daef676450799908ccc0edfde81a945
+manifest_sha256: c23d5ec0607896795df6a928afd577c03fafe6b0001cb5eb87b3b52074fd778e
+manifest_json: {"artifacts":[{"name":"postfiatd-linux-amd64","sha256":"cfebddbd4d1455cc6186e8319597b37f0daef676450799908ccc0edfde81a945"}],"format":"hybrid-release-manifest/1","key_id":"hybrid-A","not_after_sequence":20,"previous_manifest_sha256":"20e3c0459a3407202e10dd180bec99bfdac1a4dfe61290772583068f860a8c85","sequence":7,"version":"1.0.9"}
+$ openssl pkeyutl -sign -inkey edA.sk -rawin -in manifest.json -out v7.ed.sig -> exit 0
+$ release_sign sign ML-DSA-65 mlA.sk manifest.json v7.ml.sig -> exit 0
+sign_ok alg=ML-DSA-65 signature=3309
+$ release_sign sign SLH_DSA_PURE_SHAKE_128S slhA.sk manifest.json v7.slh.sig -> exit 0
+sign_ok alg=SLH_DSA_PURE_SHAKE_128S signature=7856
+sig_v7_ed_bytes: 64 sig_v7_ed_sha256: f0a464888a153d20a8dee6dd731304168bc203adc583e040c7baee672de5c501
+sig_v7_ml_bytes: 3309 sig_v7_ml_sha256: c923519aa3baec4a2b613f88e4c1dc95a1a70c0e4e654e700481cfe8af5a0696
+sig_v7_slh_bytes: 7856 sig_v7_slh_sha256: 1bc72135e6f29825f4a52de8f02aefc9debd942518916860e5fdb318159421b0
+verify_ed25519_v7: exit 0
+verify_ok alg=ML-DSA-65
+verify_ok alg=SLH_DSA_PURE_SHAKE_128S
+hybrid_verify_v7: OK
+tampered_manifest_sha256: 1a2fd5c80e87618a57ef314270dd3394a1de6aa5d755c271ef43d015c13e50c9
+verify_ed25519_v7: exit 1
+verify_reject alg=ML-DSA-65
+verify_reject alg=SLH_DSA_PURE_SHAKE_128S
+hybrid_verify_v7: REJECT
+tamper_rejected: OK
+$ openssl pkeyutl -sign -inkey edA.sk -rawin -in manifest-old.json -out v6.ed.sig -> exit 0
+$ release_sign sign ML-DSA-65 mlA.sk manifest-old.json v6.ml.sig -> exit 0
+sign_ok alg=ML-DSA-65 signature=3309
+$ release_sign sign SLH_DSA_PURE_SHAKE_128S slhA.sk manifest-old.json v6.slh.sig -> exit 0
+sign_ok alg=SLH_DSA_PURE_SHAKE_128S signature=7856
+sig_v6_ed_bytes: 64 sig_v6_ed_sha256: 03f406b55a2cbec79b466fe240457790b1e6cfa2c0d585800cf6c440271c753e
+sig_v6_ml_bytes: 3309 sig_v6_ml_sha256: 67f1a357d3f67bbd5ef2e67065d38c4eaca5a849a1f95d35f33683f96eb0ae32
+sig_v6_slh_bytes: 7856 sig_v6_slh_sha256: 0d73bf2bc2d03385ee3f948f24feb0dc35609135d9a2f2023b67974159ad225d
+verify_ed25519_v6: exit 0
+verify_ok alg=ML-DSA-65
+verify_ok alg=SLH_DSA_PURE_SHAKE_128S
+hybrid_verify_v6: OK
+rollback_check: offered_sequence=6 installed_sequence=7 accepted=False
+rollback_rejected: OK
+revoked_key_ids: ['hybrid-A']
+revoked_key_check: key_id=hybrid-A accepted= False
+revoked_key_rejected: OK
+manifest8_sha256: 5377fbc2d9d36cf355f80f7c974720e71eac8122d22cf29a22db036ad87e6fcd
+$ openssl pkeyutl -sign -inkey edB.sk -rawin -in manifest8.json -out v8.ed.sig -> exit 0
+$ release_sign sign ML-DSA-65 mlB.sk manifest8.json v8.ml.sig -> exit 0
+sign_ok alg=ML-DSA-65 signature=3309
+$ release_sign sign SLH_DSA_PURE_SHAKE_128S slhB.sk manifest8.json v8.slh.sig -> exit 0
+sign_ok alg=SLH_DSA_PURE_SHAKE_128S signature=7856
+sig_v8_ed_bytes: 64 sig_v8_ed_sha256: 9fa3421a139378aed0260dc946d636379d352853348bb7b445b60144276626ae
+sig_v8_ml_bytes: 3309 sig_v8_ml_sha256: 61a4d8748e0b8283c2946aa0acd56f61c5bdb97dffae7313eaafd67b4ebc7c1d
+sig_v8_slh_bytes: 7856 sig_v8_slh_sha256: 39b97c2053a61eba9759b44cbade2462d21e686847ea12be7f134ddf72d1a35b
+verify_ed25519_v8: exit 0
+verify_ok alg=ML-DSA-65
+verify_ok alg=SLH_DSA_PURE_SHAKE_128S
+hybrid_verify_v8: OK
+rotation_accepted: OK
+DRILL: OK
+peak_child_rss_kib: 77240
+harness_exit_code: 0

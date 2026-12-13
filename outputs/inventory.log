@@ -1,0 +1,32 @@
+postfiatd_head: 0085a1ff885d6a446369cf73a4430f75af22be55
+files_scanned: 1779
+artifact_signing_terms_hits: 0
+auto_update_terms_hits: 0
+checksum_manifest_terms_hits: 0
+docker_push_terms_hits: 15
+ed25519_terms_hits: 737
+ml_dsa_terms_hits: 0
+rollback_terms_hits: 6
+secp256k1_terms_hits: 12746
+slh_dsa_terms_hits: 0
+anchor_version_source: src/libxrpl/protocol/BuildInfo.cpp:39: char const* const versionString = "1.0.9"
+anchor_key_type_enum: include/xrpl/protocol/KeyType.h:28: enum class KeyType {
+anchor_docker_login: .github/workflows/build.yml:81: uses: docker/login-action@v3
+anchor_docker_build_push: .github/workflows/build.yml:87: uses: docker/build-push-action@v5
+anchor_docker_push_true: .github/workflows/build.yml:92: push: true
+anchor_existing_tag_check: .github/workflows/build.yml:56: - name: Check for existing versioned tag
+anchor_github_release_create: .github/workflows/testnet-build.yml:70: gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+anchor_release_rollback_doc: docs/RELEASE.md:79: ## Rollback
+anchor_release_overwrite_doc: docs/RELEASE.md:53: ## Overwrite Protection
+anchor_update_version_input: .github/workflows/update.yml:26: description: 'Image version to deploy (e.g., 1.0.0). Mutually exclusive with image_tag.'
+anchor_update_compose_pull: .github/workflows/update.yml:98: docker compose pull
+anchor_deploy_rolling_image: .github/workflows/deploy.yml:159: image: agtipft/postfiatd:${NETWORK:-devnet}-light-latest
+anchor_vl_master_key: scripts/generate_vl.py:12: - Master key (Ed25519): identifies the publisher in node configs
+anchor_vl_ephemeral_key: scripts/generate_vl.py:13: - Ephemeral signing key (secp256k1): signs the VL blob
+anchor_exclusion_ed25519: scripts/sign_exclusion_list.py:59: def sign_message_ed25519(message: str, secret_key_hex: str) -> str:
+anchor_dockerfile_base: Dockerfile:17: FROM ubuntu:24.04 AS builder
+pq_release_signing_present: NO
+artifact_signing_present: NO
+checksum_manifest_present: NO
+auto_update_present: NO
+INVENTORY: OK
