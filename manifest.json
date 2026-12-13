@@ -1,18 +1,18 @@
 {
   "generated": "2026-12-13",
   "algorithm": "sha256",
-  "primary_digest": "37051a986527cc79df7f360dc413df79e06c070c49be368efa43e4e95d54e4ec",
+  "primary_digest": "9e016e8d1d75e1e94d87a423c74b7c646c276f256f5aeffe110741bd6e6ca0fa",
   "primary_digest_of": "SHA256SUMS",
   "files": [
     {
       "path": ".github/workflows/ci.yml",
-      "sha256": "e24667ddad2c8e153574e28e9dc892a1cbe6b182508ed2c30dd4c03ea2a39b32",
-      "bytes": 3515
+      "sha256": "347a08dcc82f4e2d0426dce5ce6debd987a41fe85e77138a1c46810db0ce4a18",
+      "bytes": 3861
     },
     {
       "path": "README.md",
-      "sha256": "5e4ada266190fe74d5f9dc93112bcf6346bad8b93371ed455cf2474134932533",
-      "bytes": 6659
+      "sha256": "092c670cfb2707cd990f1713774e0f56843f67b52d5e57e012965aca7a75738e",
+      "bytes": 6901
     },
     {
       "path": "claim-evidence-index.md",
@@ -31,13 +31,13 @@
     },
     {
       "path": "docs/source-inventory.md",
-      "sha256": "7b689c3451375623826adc17acf44ccccd0a13ce935af1e169d2a6fb6d66f4bb",
-      "bytes": 3906
+      "sha256": "d03ede8d315aefc7f7bad20562a1571f49db4d820fa268c931dd3b7454d23ba3",
+      "bytes": 4019
     },
     {
       "path": "fresh-clone-repro.md",
-      "sha256": "57c5992d6fbdee5b529e81a5bc2d4c9774e055b3e3ca2c50ffef1cdd7e22c4af",
-      "bytes": 1549
+      "sha256": "99cd377a89a83fc447ff6e5c2826f398cb2ce7914bccaf7fb6ec6e54e15827c6",
+      "bytes": 2093
     },
     {
       "path": "outputs/benchmark-run2.log",
@@ -96,7 +96,7 @@
     },
     {
       "path": "SHA256SUMS",
-      "sha256": "37051a986527cc79df7f360dc413df79e06c070c49be368efa43e4e95d54e4ec",
+      "sha256": "9e016e8d1d75e1e94d87a423c74b7c646c276f256f5aeffe110741bd6e6ca0fa",
       "bytes": 1605
     }
   ]

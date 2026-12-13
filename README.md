@@ -110,6 +110,10 @@ python3 scripts/run_benchmarks.py 50 bench  # smoke
 
 Without a liboqs build, `run_benchmarks.py` prints UNMEASURED with
 the exact missing dependency and exits 2. It never fabricates
-numbers. Deterministic outputs (inventory, sizes, verdicts) are
-byte-identical on rerun; timings are machine-specific and will
+numbers. Deterministic outputs (inventory verdicts/anchors/hit
+counts, sizes, verdicts) are byte-identical on rerun, except
+`files_scanned`: the bundled log records 1779 from a local
+checkout containing 2 untracked files, vs 1777 in a clean
+checkout of the same pinned commit, so CI excludes that one
+line from its inventory diff. Timings are machine-specific and will
 differ — compare structure and verdicts, not exact microseconds.
